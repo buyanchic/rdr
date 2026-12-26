@@ -160,15 +160,11 @@ nav a:hover, nav a[aria-current] {
 .logo::after {
     inset: 4px;
     background: #2b1e18;
-    clip-path: polygon(4% 74%, 32% 44%, 51% 65%, 66% 51%, 98% 74%, 87% 93%, 12% 93%);
+    clip-path: var(--logo-mountains-polygon);
 }
 
 .task-list {
     margin-top: 2.2rem;
-}
-
-.note {
-    color: #634c3c;
 }
 
 .task-list ol {

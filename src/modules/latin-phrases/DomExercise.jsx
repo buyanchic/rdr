@@ -1,8 +1,12 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import './latin-phrases.css'
 
-const latin = ['Consuetudo est altera natura', 'Nota bene', 'Nulla calamitas sola', 'Per aspera ad astra']
-const russian = ['Привычка - вторая натура', 'Заметьте хорошо!', 'Беда не приходит одна', 'Через тернии к звёздам']
+const phrases = [
+  ['Consuetudo est altera natura', 'Привычка - вторая натура'],
+  ['Nota bene', 'Заметьте хорошо!'],
+  ['Nulla calamitas sola', 'Беда не приходит одна'],
+  ['Per aspera ad astra', 'Через тернии к звёздам'],
+]
 
 function phraseElement(tag, text, lang) {
   const element = document.createElement(tag)
@@ -11,27 +15,26 @@ function phraseElement(tag, text, lang) {
   return element
 }
 
-function tableRow(index) {
+function tableRow([latin, russian]) {
   const row = document.createElement('tr')
-  row.append(phraseElement('td', latin[index], 'la'), phraseElement('td', russian[index], 'ru'))
+  row.append(phraseElement('td', latin, 'la'), phraseElement('td', russian, 'ru'))
   return row
 }
 
-function numberedParagraph(index, number) {
-  console.log("sfgggsfs")
+function numberedParagraph([latin, russian], number) {
   const row = document.createElement('p')
   const label = document.createElement('u')
   label.textContent = `n=${number}`
   row.id = `phrase-${number}`
-  row.append(label, ' ', phraseElement('i', latin[index], 'la'), ' ', phraseElement('span', russian[index], 'ru'))
+  row.append(label, ' ', phraseElement('i', latin, 'la'), ' ', phraseElement('span', russian, 'ru'))
   return row
 }
 
-function listItem(index) {
+function listItem([latin, russian]) {
   const row = document.createElement('li')
   const translations = document.createElement('ul')
-  translations.append(phraseElement('li', russian[index], 'ru'))
-  row.append(phraseElement('span', latin[index], 'la'), translations)
+  translations.append(phraseElement('li', russian, 'ru'))
+  row.append(phraseElement('span', latin, 'la'), translations)
   return row
 }
 
@@ -42,51 +45,37 @@ const variants = [
 ]
 
 function PhraseVariant({ number, title, createRow }) {
-  const createRef = useRef(null)
-  const recolorRef = useRef(null)
   const listRef = useRef(null)
-  console.log("sfgggsfs")
+  const unusedPhrases = useRef([...phrases])
 
-  useEffect(() => {
+  function addPhrase() {
+    const unused = unusedPhrases.current
+    if (unused.length === 0) {
+      window.alert('Фразы закончились')
+      return
+    }
 
-    const create = createRef.current
-    const recolor = recolorRef.current
+    const position = Math.floor(Math.random() * unused.length)
+    const [phrase] = unused.splice(position, 1)
     const list = listRef.current
-    const unused = latin.map((_, index) => index)
+    const count = list.children.length
+    const row = createRow(phrase, count)
+    row.className = count % 2 === 0 ? 'class2' : 'class1'
+    list.append(row)
+  }
 
-    function addPhrase() {
-      if (unused.length === 0) {
-        window.alert('Фразы закончились')
-        return
-      }
-
-      const position = Math.floor(Math.random() * unused.length)
-      const [index] = unused.splice(position, 1)
-      const row = createRow(index, list.children.length)
-      row.className = list.children.length % 2 === 0 ? 'class2' : 'class1'
-      list.append(row)
-    }
-
-    function highlightEvenRows() {
-      list.querySelectorAll(':scope > :nth-child(even)').forEach(row => {
-        row.classList.add('phrase-bold')
-      })
-    }
-
-    create.addEventListener('click', addPhrase)
-    recolor.addEventListener('click', highlightEvenRows)
-    return () => {
-      create.removeEventListener('click', addPhrase)
-      recolor.removeEventListener('click', highlightEvenRows)
-    }
-  }, [createRow])
+  function highlightEvenRows() {
+    listRef.current.querySelectorAll(':scope > :nth-child(even)').forEach(row => {
+      row.classList.add('phrase-bold')
+    })
+  }
 
   return (
     <section className="exercise-box phrase-variant" aria-labelledby={`variant-${number}`}>
       <h2 id={`variant-${number}`}>{number}. {title}</h2>
       <div className="phrase-controls">
-        <button className="button" type="button" ref={createRef}>Создать</button>
-        <button className="button" type="button" ref={recolorRef}>Перекрасить</button>
+        <button className="button" type="button" onClick={addPhrase}>Создать</button>
+        <button className="button" type="button" onClick={highlightEvenRows}>Перекрасить</button>
       </div>
       {number === 1 && (
         <table className="phrase-table">

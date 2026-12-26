@@ -30,7 +30,6 @@ export function mountPuzzle(section) {
 
     function raiseGroup(group) {
         const layer = ++topLayer
-        // Equal layers let parts overlap in the same DOM order as the preview.
         for (const member of group) member.button.style.zIndex = layer
     }
 
@@ -94,7 +93,6 @@ export function mountPuzzle(section) {
             member.placed = true
             member.button.classList.add('placed')
         }
-        board.classList.add('solved')
         status.textContent = 'Лошадь собрана!'
     }
 
@@ -113,6 +111,7 @@ export function mountPuzzle(section) {
 
         const button = makeShape(document, part, 'button')
         button.type = 'button'
+        button.tabIndex = -1
         button.classList.add('puzzle-piece')
         button.setAttribute('aria-label', part.label)
         const piece = {...part, button}
@@ -146,25 +145,12 @@ export function mountPuzzle(section) {
             if (moved) settle(piece)
             else rotate(piece)
         })
-
-        button.addEventListener('click', event => {
-            if (event.detail === 0 && !piece.placed) rotate(piece)
-        })
-
-        button.addEventListener('keydown', event => {
-            const step = {ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3]}[event.key]
-            if (!step || piece.placed) return
-            event.preventDefault()
-            move(piece, piece.x + step[0], piece.y + step[1])
-            settle(piece)
-        })
     }
 
     function pieceAt(event) {
         const direct = pieces.find(piece => piece.button === event.target)
         if (direct || event.target !== board) return direct
 
-        // A clipped shape has no hit area just outside its visible edge.
         for (const radius of [4, 8]) {
             for (const [x, y] of grabOffsets) {
                 const target = document.elementFromPoint(event.clientX + x * radius, event.clientY + y * radius)
@@ -211,7 +197,6 @@ export function mountPuzzle(section) {
             piece.button.classList.remove('placed', 'dragging')
             move(piece, ...piece.start)
         })
-        board.classList.remove('solved')
         status.textContent = ''
     }
 

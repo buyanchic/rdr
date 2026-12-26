@@ -12,7 +12,7 @@ export function Puzzle() {
             <h1>Белая лошадь у озера Изабелла</h1>
             <p>Задание 5 · Вариант 2</p>
             <p id="puzzle-help">Нажмите на деталь, чтобы повернуть её. Поднесите детали друг к другу, как на образце:
-                они соединятся, и их можно будет двигать вместе. С клавиатуры используйте стрелки и Enter.</p>
+                они соединятся, и их можно будет двигать вместе.</p>
             <div className="puzzle-layout">
                 <div className="puzzle-board" role="group" aria-label="Поле сборки" aria-describedby="puzzle-help"/>
                 <figure className="puzzle-preview">

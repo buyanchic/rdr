@@ -106,5 +106,5 @@
     position: absolute;
     inset: 2.5cqw 2.5cqw 3cqw;
     background: #ffe1bc;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    clip-path: var(--train-wheel-triangle-polygon);
 }

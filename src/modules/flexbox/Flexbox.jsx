@@ -1,7 +1,8 @@
 import React from 'react'
-import micahBefore from './micah-before.webp'
-import micahWounded from './micah-wounded.webp'
 import './flexbox.css'
+
+const micahBefore = new URL('./micah-before.webp', import.meta.url).href
+const micahWounded = new URL('./micah-wounded.webp', import.meta.url).href
 
 export function Flexbox() {
   return <section className="exercise">

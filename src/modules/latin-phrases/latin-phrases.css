@@ -15,7 +15,8 @@
     margin-top: 0.85rem;
 }
 
-.phrase-table :is(th, td) {
+.phrase-table th,
+.phrase-table td {
     padding: 0.4rem 0.6rem;
     border: 1px solid var(--border);
     text-align: left;
