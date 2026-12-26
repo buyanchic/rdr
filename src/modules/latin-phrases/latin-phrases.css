@@ -1,26 +1,7 @@
-.phrase-variant + .phrase-variant {
-    margin-top: 1.25rem;
-}
-
 .phrase-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-}
-
-.phrase-table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    margin-top: 0.85rem;
-}
-
-.phrase-table th,
-.phrase-table td {
-    padding: 0.4rem 0.6rem;
-    border: 1px solid var(--border);
-    text-align: left;
-    overflow-wrap: anywhere;
 }
 
 .phrase-list {
@@ -32,17 +13,17 @@
     display: none;
 }
 
-.phrase-list > li, #rand > p {
+.phrase-list > li {
     padding: 0.4rem 0.6rem;
     margin-block: 0.45rem 0;
     border-radius: 4px;
 }
 
-.phrase-variant .class1 {
+.phrase-list > .class1 {
     background: #fbd4b4;
 }
 
-.phrase-variant .class2 {
+.phrase-list > .class2 {
     background: #ccc0d9;
 }
 
