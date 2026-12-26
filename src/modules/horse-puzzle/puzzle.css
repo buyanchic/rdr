@@ -9,6 +9,12 @@
     overflow: hidden;
 }
 
+.puzzle-board {
+    isolation: isolate;
+    touch-action: none;
+    user-select: none;
+}
+
 .puzzle-layout {
     display: flex;
     flex-wrap: wrap;
@@ -89,7 +95,6 @@
     display: block;
     border: 0;
     padding: 0;
-    touch-action: none;
     cursor: grab;
 }
 
@@ -100,7 +105,6 @@
 }
 
 .puzzle-piece.dragging {
-    z-index: 2;
     cursor: grabbing;
 }
 

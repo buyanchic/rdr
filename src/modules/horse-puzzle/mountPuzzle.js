@@ -1,4 +1,3 @@
-// Coordinates are percentages of the square field. Positions mark each piece's center.
 const horse = [
     {shape: 'tail', label: 'Хвост', width: 22, height: 32, target: [19, 57], start: [20, 22]},
     {shape: 'rear-legs', label: 'Задние ноги', width: 24, height: 33, target: [34, 68], start: [26, 79]},
@@ -8,6 +7,7 @@ const horse = [
 ]
 
 const snapDistance = 7
+const grabOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 
 function makeShape(document, piece, tag) {
@@ -26,6 +26,13 @@ export function mountPuzzle(section) {
     const document = section.ownerDocument
     const pieces = []
     let drag = null
+    let topLayer = 0
+
+    function raiseGroup(group) {
+        const layer = ++topLayer
+        // Equal layers let parts overlap in the same DOM order as the preview.
+        for (const member of group) member.button.style.zIndex = layer
+    }
 
     function draw(piece) {
         piece.button.style.left = piece.x + '%'
@@ -80,6 +87,7 @@ export function mountPuzzle(section) {
             move(piece, piece.x + closest.dx, piece.y + closest.dy)
             const group = new Set([...piece.group, ...closest.group])
             for (const member of group) member.group = group
+            raiseGroup(group)
         }
 
         for (const member of piece.group) {
@@ -111,20 +119,6 @@ export function mountPuzzle(section) {
         pieces.push(piece)
         board.append(button)
 
-        button.addEventListener('pointerdown', event => {
-            if (event.button !== 0 || drag || piece.placed) return
-            button.setPointerCapture(event.pointerId)
-            drag = {
-                id: event.pointerId,
-                startX: event.clientX,
-                startY: event.clientY,
-                x: piece.x,
-                y: piece.y,
-                moved: false
-            }
-            button.classList.add('dragging')
-        })
-
         button.addEventListener('pointermove', event => {
             if (drag?.id !== event.pointerId) return
             const dx = event.clientX - drag.startX
@@ -135,12 +129,14 @@ export function mountPuzzle(section) {
             move(piece, drag.x + dx / bounds.width * 100, drag.y + dy / bounds.height * 100)
         })
 
-        button.addEventListener('lostpointercapture', event => {
+        function cancelDrag(event) {
             if (drag?.id !== event.pointerId) return
             drag = null
             button.classList.remove('dragging')
-            settle(piece)
-        })
+        }
+
+        button.addEventListener('lostpointercapture', cancelDrag)
+        button.addEventListener('pointercancel', cancelDrag)
 
         button.addEventListener('pointerup', event => {
             if (drag?.id !== event.pointerId) return
@@ -164,8 +160,46 @@ export function mountPuzzle(section) {
         })
     }
 
+    function pieceAt(event) {
+        const direct = pieces.find(piece => piece.button === event.target)
+        if (direct || event.target !== board) return direct
+
+        // A clipped shape has no hit area just outside its visible edge.
+        for (const radius of [4, 8]) {
+            for (const [x, y] of grabOffsets) {
+                const target = document.elementFromPoint(event.clientX + x * radius, event.clientY + y * radius)
+                const nearby = pieces.find(piece => piece.button === target)
+                if (nearby) return nearby
+            }
+        }
+    }
+
+    function startDrag(event) {
+        if (event.button !== 0 || drag) return
+        const piece = pieceAt(event)
+        if (!piece || piece.placed) return
+
+        raiseGroup(piece.group)
+        piece.button.setPointerCapture(event.pointerId)
+        piece.button.classList.add('dragging')
+        drag = {
+            id: event.pointerId,
+            button: piece.button,
+            startX: event.clientX,
+            startY: event.clientY,
+            x: piece.x,
+            y: piece.y,
+            moved: false
+        }
+    }
+
     function reset() {
+        const current = drag
         drag = null
+        if (current?.button.hasPointerCapture(current.id)) {
+            current.button.releasePointerCapture(current.id)
+        }
+        topLayer = 0
         pieces.forEach(piece => {
             const angles = piece.angles ?? [90, 180, 270]
             piece.angle = angles[Math.floor(Math.random() * angles.length)]
@@ -173,6 +207,7 @@ export function mountPuzzle(section) {
             piece.x = piece.start[0]
             piece.y = piece.start[1]
             piece.placed = false
+            piece.button.style.removeProperty('z-index')
             piece.button.classList.remove('placed', 'dragging')
             move(piece, ...piece.start)
         })
@@ -180,10 +215,12 @@ export function mountPuzzle(section) {
         status.textContent = ''
     }
 
+    board.addEventListener('pointerdown', startDrag)
     resetButton.addEventListener('click', reset)
     reset()
 
     return () => {
+        board.removeEventListener('pointerdown', startDrag)
         resetButton.removeEventListener('click', reset)
         board.replaceChildren()
         example.replaceChildren()

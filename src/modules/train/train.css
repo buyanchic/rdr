@@ -57,14 +57,14 @@
     background: linear-gradient(#81f36e 50%, #ffa754 50%);
 }
 
-.train-boiler::before {
+.train-boiler::after {
     content: '';
     position: absolute;
     left: -8.5cqw;
     top: 2cqw;
     width: 8.5cqw;
     height: 16.5cqw;
-    border-radius: 100% 0 0 100%;
+    border-radius: 8.25cqw 0 0 8.25cqw;
     background: #c93438;
 }
 

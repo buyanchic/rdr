@@ -1,0 +1,148 @@
+﻿.duel-card {
+    --shot-duration: 450ms;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: min(100%, 550px);
+    min-height: 220px;
+    overflow: hidden;
+    color: inherit;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.duel-caption {
+    min-height: 1.5em;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.duel-attention,
+.duel-fire {
+    display: none;
+}
+
+.duel-card:is(:hover, :focus-visible):not(:active) .duel-attention,
+.duel-card:active .duel-fire {
+    display: block;
+}
+
+.duel-stage {
+    container-type: inline-size;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 140px;
+}
+
+.duel-shot {
+    position: relative;
+    z-index: 1;
+    width: clamp(70px, 36%, 145px);
+    aspect-ratio: 1.65;
+}
+
+.duel-pistol {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#57504d 8%, #242120 16% 31%, #131211 32% 70%, #322723);
+    clip-path: polygon(
+        1% 10%, 10% 10%, 9% 0%, 15% 8%, 88% 8%, 88% 3%, 94% 3%, 94% 10%, 100% 10%, 100% 33%, 61% 33%, 59% 49%,
+        38% 55%, 31% 100%, 10% 100%, 16% 51%, 12% 33%, 1% 30%, 1% 10%, 42% 35%, 39% 47%, 56% 43%, 57% 35%, 42% 35%
+    );
+    transform: rotate(28deg);
+}
+
+.duel-card:is(:hover, :focus-visible, :active) .duel-pistol {
+    transform: rotate(0);
+}
+
+.duel-frames {
+    display: grid;
+    width: 48%;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1a191c;
+}
+
+.duel-frames img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    background: #1a191c;
+}
+
+.duel-wounded {
+    visibility: hidden;
+}
+
+.duel-card:active .duel-wounded {
+    visibility: visible;
+}
+
+.duel-flash,
+.duel-projectile {
+    position: absolute;
+    left: 100%;
+    top: 21.5%;
+    transform: translateY(-50%);
+    visibility: hidden;
+}
+
+.duel-flash {
+    width: 22px;
+    height: 12px;
+    background: #b96024;
+    clip-path: polygon(0 50%, 43% 30%, 64% 0, 68% 36%, 100% 50%, 68% 64%, 57% 100%, 42% 70%);
+}
+
+.duel-projectile {
+    width: 12px;
+    height: 4px;
+    border-radius: 2px 70% 70% 2px;
+    background: #ffddad;
+    border: 1px solid #5b321d;
+}
+
+.duel-card:active .duel-flash {
+    visibility: visible;
+    animation: duel-flash 150ms ease-out both;
+}
+
+.duel-card:active .duel-projectile {
+    visibility: visible;
+    animation: duel-fly var(--shot-duration) linear both;
+}
+
+@keyframes duel-flash {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes duel-fly {
+    from { left: 100%; }
+    95% { opacity: 1; }
+    to { left: 76cqw; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .duel-pistol {
+        transition: transform 230ms ease;
+    }
+
+    .duel-card:active .duel-stage {
+        animation: duel-shake 150ms var(--shot-duration) infinite;
+    }
+
+    @keyframes duel-shake {
+        25% { transform: translateY(-2px); }
+        75% { transform: translateY(2px); }
+    }
+}

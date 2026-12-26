@@ -1,5 +1,5 @@
 import React, {useEffect, useRef} from 'react'
-import {mountPuzzle} from './puzzle.js'
+import {mountPuzzle} from './mountPuzzle.js'
 import './puzzle.css'
 
 export function Puzzle() {

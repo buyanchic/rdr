@@ -1,5 +1,5 @@
 import React from 'react'
-import './pic.css'
+import './train.css'
 
 export function Train() {
   return <section className="exercise">

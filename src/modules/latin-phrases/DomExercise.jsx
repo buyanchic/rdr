@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import './dom.css'
+import './latin-phrases.css'
 
 const latin = ['Consuetudo est altera natura', 'Nota bene', 'Nulla calamitas sola', 'Per aspera ad astra']
 const russian = ['Привычка - вторая натура', 'Заметьте хорошо!', 'Беда не приходит одна', 'Через тернии к звёздам']

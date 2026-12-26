@@ -3,6 +3,7 @@ import frontier from './images/frontier.webp'
 import valentine from './images/valentine.webp'
 import grizzlies from './images/grizzlies.webp'
 import bayou from './images/bayou.webp'
+import './journal.css'
 
 const places = [
   {
