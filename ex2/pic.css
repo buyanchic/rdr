@@ -1,0 +1,110 @@
+.train-frame {
+    width: 200px;
+    max-width: 100%;
+    container-type: inline-size;
+}
+
+.train {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: white;
+    box-shadow: 0 1cqw 3cqw #0005;
+}
+
+.train div {
+    position: absolute;
+}
+
+.train-smoke {
+    left: 18.5cqw;
+    top: 26.5cqw;
+    width: 9.5cqw;
+    height: 9.5cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 55% 60%, #e1f1f8 20%, #90c8e9 75%);
+}
+
+.train-smoke::before, .train-smoke::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+}
+
+.train-smoke::before {
+    translate: 13.5cqw -9.5cqw;
+}
+
+.train-smoke::after {
+    translate: 30.5cqw -14cqw;
+}
+
+.train-chimney {
+    left: 17cqw;
+    top: 37.5cqw;
+    width: 5.5cqw;
+    height: 23cqw;
+    background: linear-gradient(90deg, #ffdeb4, #e9954a);
+}
+
+.train-boiler {
+    left: 15cqw;
+    top: 58.5cqw;
+    width: 38cqw;
+    height: 20.5cqw;
+    background: linear-gradient(#81f36e 50%, #ffa754 50%);
+}
+
+.train-boiler::before {
+    content: '';
+    position: absolute;
+    left: -8.5cqw;
+    top: 2cqw;
+    width: 8.5cqw;
+    height: 16.5cqw;
+    border-radius: 100% 0 0 100%;
+    background: #c93438;
+}
+
+.train-cab {
+    left: 28.5cqw;
+    top: 42cqw;
+    width: 23cqw;
+    height: 16.5cqw;
+    border-radius: 2.5cqw 2.5cqw 0 0;
+    background: #ed5451;
+}
+
+.train-cab::after {
+    content: '';
+    position: absolute;
+    inset: 4cqw 2.5cqw 3cqw 5.5cqw;
+    background: white;
+    border-radius: 1.5cqw;
+}
+
+.train-wagon {
+    left: 54.5cqw;
+    top: 58.5cqw;
+    width: 38.5cqw;
+    height: 20.5cqw;
+    background: linear-gradient(#f7ff71 50%, #55e4df 50%);
+}
+
+.train-wheel {
+    top: 73.5cqw;
+    width: 11.5cqw;
+    height: 11.5cqw;
+    border-radius: 50%;
+    background: #7e5435;
+}
+
+.train-wheel::after {
+    content: '';
+    position: absolute;
+    inset: 2.5cqw 2.5cqw 3cqw;
+    background: #ffe1bc;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}

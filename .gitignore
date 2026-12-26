@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+.idea/
+outputs/
+*.zip
+zadaniya.md
+.openai/

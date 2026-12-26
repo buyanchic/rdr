@@ -1,0 +1,285 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #2a211c;
+    background: #f7f0e5;
+    line-height: 1.6;
+    --red: #8b301e;
+    --border: #d7c5b4;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    padding-block: 2rem 3rem;
+}
+
+a {
+    color: var(--red);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid #ac5831;
+    outline-offset: 3px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    line-height: 1.1;
+    margin: 0 0 0.65em;
+}
+
+h1 {
+    font-size: clamp(2.05rem, 6vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(1.65rem, 4vw, 2.1rem);
+}
+
+h3 {
+    font-size: 1.45rem;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.wrap {
+    width: min(68rem, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.site-header, .site-footer {
+    background: #2b1e18;
+    color: #f7e7d6;
+}
+
+.site-header {
+    border-bottom: 4px solid #9f412a;
+}
+
+.site-footer {
+    padding-block: 1.1rem;
+}
+
+.header-inner, .brand, nav {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.header-inner {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-block: 0.75rem;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.site-header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+}
+
+nav a {
+    padding-block: 0.3rem;
+}
+
+nav a:hover, nav a[aria-current] {
+    text-decoration: underline;
+}
+
+.logo {
+    width: 40px;
+    aspect-ratio: 1;
+    flex: none;
+    position: relative;
+    border: 1px solid #eab883;
+    border-radius: 50%;
+    background: #a64427;
+}
+
+.logo::before, .logo::after {
+    content: '';
+    position: absolute;
+}
+
+.logo::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f7cf85;
+    top: 7px;
+    right: 7px;
+}
+
+.logo::after {
+    inset: 4px;
+    background: #2b1e18;
+    clip-path: polygon(4% 74%, 32% 44%, 51% 65%, 66% 51%, 98% 74%, 87% 93%, 12% 93%);
+}
+
+.hero {
+    display: grid;
+    overflow: hidden;
+    background: #382319;
+    color: #fff2e2;
+    border-radius: 5px;
+}
+
+.hero > * {
+    grid-area: 1 / 1;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+}
+
+.hero-copy {
+    position: relative;
+    align-content: end;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    background: linear-gradient(90deg, #26180eec, #26180e10);
+}
+
+.hero h1 {
+    margin-bottom: 0.25em;
+}
+
+.hero-copy p:last-child {
+    margin: 0;
+}
+
+.kicker {
+    color: #ffc98f;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+}
+
+.journal, .task-list {
+    margin-top: 2.2rem;
+}
+
+.journal > p {
+    max-width: 78ch;
+}
+
+.place {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: start;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.place img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.place p:last-child {
+    margin-bottom: 0;
+}
+
+.note {
+    color: #634c3c;
+}
+
+.task-list ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding-left: 1.4rem;
+}
+
+.exercise {
+    max-width: 48rem;
+}
+
+.exercise h1 {
+    font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+.exercise-box {
+    padding: 1rem;
+    background: #fff9f0;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.button {
+    border: 1px solid var(--red);
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+    background: var(--red);
+    color: white;
+}
+
+.button:hover {
+    background: #6d2519;
+}
+
+@media (max-width: 620px) {
+    main {
+        padding-top: 1.25rem;
+    }
+
+    .place {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .hero img {
+        min-height: 290px;
+    }
+}
